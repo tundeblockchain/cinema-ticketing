@@ -196,4 +196,13 @@ describe('Header - Wrong Network', () => {
 
     expect(mockSwitchChain).toHaveBeenCalledWith({ chainId: avalancheFuji.id });
   });
+
+  it('treats an unconfigured chain id as Wrong network without using a configured chain object', () => {
+    mockChainId = 11155111;
+    render(<Header />);
+
+    expect(screen.getByRole('status')).toHaveTextContent('Wrong network');
+    expect(screen.getByRole('button', { name: /switch to avalanche fuji/i })).toBeInTheDocument();
+    expect(screen.queryByText('1.5000 AVAX')).not.toBeInTheDocument();
+  });
 });
