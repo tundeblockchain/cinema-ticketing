@@ -48,12 +48,12 @@ vi.mock('wagmi', async (importOriginal) => {
         isLoading: false,
       };
     },
-    useAccount: () => ({
+    useConnection: () => ({
       isConnected: true,
       address: '0x1234567890abcdef1234567890abcdef12345678' as `0x${string}`,
     }),
     useWriteContract: () => ({
-      writeContract: vi.fn(),
+      mutate: vi.fn(),
       data: undefined,
       isPending: false,
     }),

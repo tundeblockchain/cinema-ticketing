@@ -4,7 +4,7 @@ React front end for cinema ticketing system using blockchain on Avalanche testne
 
 This is a proof of concept and is NOT production ready.
 
-This project uses Vite, React 19, TypeScript 5, and wagmi v2 with viem for Web3 interactions.
+This project uses Vite, React 19, TypeScript 5, and wagmi v3 with viem for Web3 interactions.
 
 ## Pages
 
@@ -40,7 +40,7 @@ VITE_USDC_ADDRESS=0x...
 
 ### Prerequisites
 
-- Node.js 20 or later
+- Node.js 24 or later
 
 ### Install dependencies
 
@@ -89,7 +89,7 @@ See [docs/dependency-overrides.md](docs/dependency-overrides.md) for each `packa
 - **Vite 6** - Build tool
 - **React 19** - UI framework
 - **TypeScript 5** - Type safety
-- **wagmi v2 + viem** - Ethereum interactions
+- **wagmi v3 + viem** - Ethereum interactions (injected wallet on Avalanche Fuji)
 - **ethers v6** - Ethereum utilities
 - **TanStack Query** - Data fetching
 - **Tailwind CSS 3** - Utility-first CSS

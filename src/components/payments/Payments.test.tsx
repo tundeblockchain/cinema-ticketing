@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '../../test/test-utils';
 import userEvent from '@testing-library/user-event';
+import { avalancheFuji } from 'wagmi/chains';
 import Payments from './Payments';
 import { TicketEV, TicketStatus } from '../../types/types';
 
@@ -9,6 +10,7 @@ const mockWriteCreateTicket = vi.fn();
 const mockNavigate = vi.fn();
 let mockIsConnected = true;
 let mockAddress: `0x${string}` | undefined = '0x1234567890abcdef1234567890abcdef12345678';
+let mockChainId: number | undefined = avalancheFuji.id;
 let mockAllowanceData: bigint | undefined = BigInt(0);
 let mockAllowanceLoading = false;
 let mockApproveHash: `0x${string}` | undefined;
@@ -27,9 +29,10 @@ vi.mock('wagmi', async (importOriginal) => {
   const actual = await importOriginal<typeof import('wagmi')>();
   return {
     ...actual,
-    useAccount: () => ({
+    useConnection: () => ({
       isConnected: mockIsConnected,
       address: mockAddress,
+      chainId: mockChainId,
     }),
     useReadContract: () => ({
       data: mockAllowanceData,
@@ -41,7 +44,7 @@ vi.mock('wagmi', async (importOriginal) => {
       const isPending = mockApproveHash === undefined ? mockApprovePending : mockCreatePending;
       const data = mockApproveHash === undefined ? mockApproveHash : mockCreateTicketHash;
       return {
-        writeContract: currentMock,
+        mutate: currentMock,
         data,
         isPending,
       };
@@ -114,6 +117,7 @@ describe('Payments', () => {
     vi.clearAllMocks();
     mockIsConnected = true;
     mockAddress = '0x1234567890abcdef1234567890abcdef12345678';
+    mockChainId = avalancheFuji.id;
     mockAllowanceData = BigInt(0);
     mockAllowanceLoading = false;
     mockApproveHash = undefined;
@@ -238,6 +242,30 @@ describe('Payments', () => {
       
       const approveButton = screen.getByRole('button', { name: /approve/i });
       expect(approveButton).toBeDisabled();
+    });
+  });
+
+  describe('Wrong Network', () => {
+    it('disables Approve and does not send a wallet write when connected off Fuji', () => {
+      mockChainId = 1;
+      mockAllowanceData = BigInt(0);
+      render(<Payments {...defaultProps} />, { withRouter: true });
+
+      expect(screen.getByRole('status')).toHaveTextContent(/switch to avalanche fuji to pay/i);
+      const approveButton = screen.getByRole('button', { name: /approve/i });
+      expect(approveButton).toBeDisabled();
+      expect(mockWriteApprove).not.toHaveBeenCalled();
+    });
+
+    it('disables Pay Now and does not send a wallet write when connected off Fuji', async () => {
+      mockChainId = 11155111;
+      mockAllowanceData = BigInt(100000000);
+      render(<Payments {...defaultProps} />, { withRouter: true });
+
+      const payButton = await screen.findByRole('button', { name: /pay now/i });
+      expect(payButton).toBeDisabled();
+      expect(screen.getByRole('status')).toHaveTextContent(/switch to avalanche fuji to pay/i);
+      expect(mockWriteCreateTicket).not.toHaveBeenCalled();
     });
   });
 });

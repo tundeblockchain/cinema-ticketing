@@ -14,6 +14,8 @@ import { Toaster } from 'react-hot-toast';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import Header from './components/header/Header';
 
+// Fuji only: unpinned reads must not follow the wallet onto another chain. Off-Fuji
+// wallets still report chainId through the connector, which Header compares to 43113.
 const config = createConfig({
   chains: [avalancheFuji],
   connectors: [injected()],
