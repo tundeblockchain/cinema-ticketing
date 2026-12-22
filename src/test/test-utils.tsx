@@ -1,15 +1,17 @@
 import { ReactNode } from 'react';
 import { render, RenderOptions } from '@testing-library/react';
 import { WagmiProvider, http, createConfig } from 'wagmi';
-import { avalancheFuji } from 'wagmi/chains';
+import { avalancheFuji, mainnet, sepolia } from 'wagmi/chains';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, MemoryRouter } from 'react-router-dom';
 
 const config = createConfig({
-  chains: [avalancheFuji],
+  chains: [avalancheFuji, mainnet, sepolia],
   connectors: [],
   transports: {
     [avalancheFuji.id]: http(),
+    [mainnet.id]: http(),
+    [sepolia.id]: http(),
   },
 });
 

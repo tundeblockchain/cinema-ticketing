@@ -8,17 +8,19 @@ import BookingCinema from './pages/BookingCinema';
 import Films from './pages/Films';
 import MyTicketsPage from './pages/MyTicketsPage';
 import { WagmiProvider, http, createConfig } from 'wagmi';
-import { avalancheFuji } from 'wagmi/chains';
+import { avalancheFuji, mainnet, sepolia } from 'wagmi/chains';
 import { injected } from 'wagmi/connectors';
 import { Toaster } from 'react-hot-toast';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import Header from './components/header/Header';
 
 const config = createConfig({
-  chains: [avalancheFuji],
+  chains: [avalancheFuji, mainnet, sepolia],
   connectors: [injected()],
   transports: {
     [avalancheFuji.id]: http(),
+    [mainnet.id]: http(),
+    [sepolia.id]: http(),
   },
 });
 

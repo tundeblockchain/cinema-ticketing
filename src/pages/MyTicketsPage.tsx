@@ -1,6 +1,6 @@
 import '../pages/MyTicketsPage.css';
 import MyTickets from '../components/my-tickets/MyTickets';
-import { useAccount, useReadContract } from 'wagmi';
+import { useConnection, useReadContract } from 'wagmi';
 import CinemaMarketABI from '../abi/CinemaMarket.json';
 import { BeatLoader } from 'react-spinners';
 import { useEffect, useState } from 'react';
@@ -10,7 +10,7 @@ import { TicketEV } from '../types/types';
 const MyTicketsPage = () => {
   const [isInitialised, setInit] = useState(false);
   const [tickets, setTickets] = useState<TicketEV[]>([]);
-  const { address } = useAccount();
+  const { address } = useConnection();
   
   const { data, isLoading } = useReadContract({
     address: import.meta.env.VITE_CINEMA_MARKET_ADDRESS as `0x${string}`,

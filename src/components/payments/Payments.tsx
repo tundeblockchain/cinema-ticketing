@@ -6,11 +6,12 @@ import { Button } from 'react-bootstrap';
 import { TicketEV } from '../../types/types';
 import dayjs from 'dayjs';
 import {
-  useAccount,
+  useConnection,
   useReadContract,
   useWriteContract,
   useWaitForTransactionReceipt,
 } from 'wagmi';
+import { avalancheFuji } from 'wagmi/chains';
 import CinemaMarketABI from '../../abi/CinemaMarket.json';
 import erc20ABI from '../../abi/erc20.json';
 import toast from 'react-hot-toast';
@@ -38,11 +39,12 @@ const Payments = ({
   const [hasEnoughAllowance, setHasEnoughAllowance] = useState(false);
   const [isInitialised, setInit] = useState(false);
   const [ticketWithUri, setTicketWithUri] = useState<TicketEV | undefined>(ticket);
-  const { isConnected, address } = useAccount();
+  const { isConnected, address, chainId } = useConnection();
+  const isOnFuji = chainId === avalancheFuji.id;
   const navigate = useNavigate();
 
-  const { writeContract: writeApprove, data: approveHash, isPending: isApprovePending } = useWriteContract();
-  const { writeContract: writeCreateTicket, data: createTicketHash, isPending: isCreatePending } = useWriteContract();
+  const { mutate: writeApprove, data: approveHash, isPending: isApprovePending } = useWriteContract();
+  const { mutate: writeCreateTicket, data: createTicketHash, isPending: isCreatePending } = useWriteContract();
 
   const checkAllowance = useReadContract({
     address: import.meta.env.VITE_USDC_ADDRESS as `0x${string}`,
@@ -111,12 +113,16 @@ const Payments = ({
   }, [waitCreateTicket.isSuccess, waitCreateTicket.isError, navigate]);
 
   const approve = () => {
+    if (!isOnFuji) {
+      return;
+    }
     toast.loading('Approving...');
     writeApprove({
       address: import.meta.env.VITE_USDC_ADDRESS as `0x${string}`,
       abi: erc20ABI,
       functionName: 'approve',
       args: [import.meta.env.VITE_CINEMA_MARKET_ADDRESS, BigInt(10000000)],
+      chainId: avalancheFuji.id,
     });
   };
 
@@ -149,6 +155,9 @@ const Payments = ({
   };
 
   const completePayment = async () => {
+    if (!isOnFuji) {
+      return;
+    }
     try {
       const currentTicket = ticketWithUri || ticket;
       if (currentTicket) {
@@ -164,6 +173,7 @@ const Payments = ({
             currentTicket.Price,
             currentTicket.ScreenId,
           ],
+          chainId: avalancheFuji.id,
         });
       } else {
         console.log('Create Ticket not ready');
@@ -188,6 +198,11 @@ const Payments = ({
               </div>
             ))}
           </div>
+          {isConnected && !isOnFuji ? (
+            <p className='wrong-network-notice' role='status'>
+              Switch to Avalanche Fuji to pay
+            </p>
+          ) : null}
           <div className='price-payments'>
             <div className='total-payments'>
               <span>
@@ -200,7 +215,7 @@ const Payments = ({
                 variant="primary"
                 className='btSeating pt-0.5'
                 onClick={completePayment}
-                disabled={isCreatePending || waitCreateTicket.isLoading}
+                disabled={!isOnFuji || isCreatePending || waitCreateTicket.isLoading}
               >
                 Pay Now
               </Button>
@@ -210,7 +225,7 @@ const Payments = ({
                 variant="primary"
                 className='btSeating pt-0.5'
                 onClick={approve}
-                disabled={isApprovePending || waitApprove.isLoading}
+                disabled={!isOnFuji || isApprovePending || waitApprove.isLoading}
               >
                 Approve
               </Button>

@@ -79,7 +79,8 @@
 }
 
 .connect-button,
-.disconnect-button {
+.disconnect-button,
+.switch-network-button {
   padding: 0.625rem 1.5rem;
   font-size: 0.875rem;
   font-weight: 600;
@@ -93,13 +94,15 @@
 }
 
 .connect-button:hover,
-.disconnect-button:hover {
+.disconnect-button:hover,
+.switch-network-button:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4), 0 0 25px rgba(99, 102, 241, 0.2);
 }
 
 .connect-button:active,
-.disconnect-button:active {
+.disconnect-button:active,
+.switch-network-button:active {
   transform: translateY(0);
 }
 
@@ -109,7 +112,9 @@
   gap: 0.75rem;
 }
 
-.account-address {
+.account-address,
+.account-balance,
+.account-network {
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-text-secondary);
@@ -117,6 +122,22 @@
   padding: 0.5rem 0.75rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
+}
+
+.account-network {
+  color: var(--color-success);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.account-network-error {
+  color: var(--color-error);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.switch-network-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .search-box input {
@@ -175,7 +196,8 @@
   }
 
   .connect-button,
-  .disconnect-button {
+  .disconnect-button,
+  .switch-network-button {
     padding: 0.5rem 1rem;
     font-size: 0.8125rem;
   }
@@ -184,7 +206,9 @@
     gap: 0.5rem;
   }
 
-  .account-address {
+  .account-address,
+  .account-balance,
+  .account-network {
     font-size: 0.8125rem;
     padding: 0.375rem 0.5rem;
   }

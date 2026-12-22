@@ -14,7 +14,7 @@ vi.mock('wagmi', async (importOriginal) => {
       data: mockTicketsData,
       isLoading: mockTicketsLoading,
     }),
-    useAccount: () => ({
+    useConnection: () => ({
       address: mockAddress,
     }),
   };

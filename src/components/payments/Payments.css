@@ -118,6 +118,14 @@
   transform: none;
 }
 
+.payments-card .wrong-network-notice {
+  width: 100%;
+  margin: 0 0 0.75rem;
+  color: var(--color-error);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
 @media (max-width: 600px) {
   .payments-card .price-payments {
     flex-direction: column;
