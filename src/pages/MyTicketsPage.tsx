@@ -1,6 +1,7 @@
 import '../pages/MyTicketsPage.css';
 import MyTickets from '../components/my-tickets/MyTickets';
 import { useConnection, useReadContract } from 'wagmi';
+import { avalancheFuji } from 'wagmi/chains';
 import CinemaMarketABI from '../abi/CinemaMarket.json';
 import { BeatLoader } from 'react-spinners';
 import { useEffect, useState } from 'react';
@@ -17,6 +18,7 @@ const MyTicketsPage = () => {
     abi: CinemaMarketABI.abi,
     functionName: 'fetchTicketsForOwner',
     args: [address],
+    chainId: avalancheFuji.id,
   });
 
   useEffect(() => {

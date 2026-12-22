@@ -51,6 +51,7 @@ const Payments = ({
     abi: erc20ABI,
     functionName: 'allowance',
     args: [address, import.meta.env.VITE_CINEMA_MARKET_ADDRESS],
+    chainId: avalancheFuji.id,
     query: {
       enabled: !!address,
     },
