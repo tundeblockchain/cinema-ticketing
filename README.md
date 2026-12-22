@@ -80,6 +80,10 @@ Or in watch mode:
 npm run test:watch
 ```
 
+## Dependency overrides
+
+See [docs/dependency-overrides.md](docs/dependency-overrides.md) for each `package.json` override, the advisory it addresses, and when it can be removed.
+
 ## Tech Stack
 
 - **Vite 6** - Build tool
